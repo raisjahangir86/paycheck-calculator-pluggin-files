@@ -1,0 +1,796 @@
+<!-- ===================================================================
+     UNIVERSAL PAYCHECK CALCULATOR — UI TEMPLATE
+     Reusable for all states. NO logic inside. NO hardcoded state names.
+     State name and labels injected dynamically by ui-handler.js.
+     =================================================================== -->
+
+<div class="pc-calculator-wrapper container" id="calculatorRoot">
+    <noscript><div style="padding:2rem;text-align:center;background:#fff3cd;border:1px solid #ffeeba;color:#856404;border-radius:8px;">This calculator requires JavaScript. Please enable JavaScript in your browser.</div></noscript>
+
+    <!-- Header (state name injected dynamically) -->
+    <div class="header">
+        <h1 id="calcTitle">Paycheck Calculator</h1><span id="taxYearBadge" style="font-size:0.9rem;color:var(--pc-text-muted);margin-left:10px;"></span>
+        <p>Paycheck Calculator with advanced deductions and detailed breakdowns</p>
+    </div>
+
+    <!-- UI Alerts (Hidden by default) -->
+    <div id="calcAlert" style="display:none; margin-bottom: 20px; padding: 15px; background-color: #fef3c7; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; color: #92400e; border-radius: 8px; font-weight: 600; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1); position: relative; z-index: 10;"></div>
+
+    <!-- Input Mode Toggle -->
+    <div class="card">
+        <div class="toggle-switch">
+            <button type="button" class="toggle-option active" id="toggleAnnual" data-mode="annual">Annual Salary</button>
+            <button type="button" class="toggle-option" id="toggleHourly" data-mode="hourly">Hourly Wage</button>
+            <button type="button" class="toggle-option" id="toggleReverse" data-mode="reverse">Reverse (Desired Net)</button>
+        </div>
+    </div>
+
+    <!-- Basic Income Section -->
+    <span id="currencyHint" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Enter numbers only; commas are okay.</span>
+    <div class="card">
+        <h2 class="card-title">Income Information</h2>
+        <div class="form-grid">
+            <!-- Annual Salary Input -->
+            <div class="form-group" id="annualGroup">
+                <label for="annualSalary">
+                    Annual Salary ($)
+                    <span class="tooltip-inline" id="tt-annualSalary" tabindex="0" aria-label="Your gross annual salary before any deductions" data-tooltip="Your gross annual salary before any deductions" >?</span>
+                </label>
+                <input type="text" id="annualSalary" class="form-control" placeholder="65,000" inputmode="decimal" pattern="[0-9,.]*" aria-describedby="tt-annualSalary currencyHint">
+            </div>
+
+            <!-- Hourly Wage Inputs -->
+            <div class="form-group" id="hourlyGroup" style="display: none;">
+                <label for="hourlyWage">
+                    Hourly Wage ($)
+                    <span class="tooltip-inline" id="tt-hourlyWage" tabindex="0" aria-label="Your regular hourly pay rate" data-tooltip="Your regular hourly pay rate" >?</span>
+                </label>
+                <input type="text" id="hourlyWage" class="form-control" placeholder="25.00" inputmode="decimal" pattern="[0-9,.]*" aria-describedby="tt-hourlyWage currencyHint">
+                <div class="hourly-warning" id="hourlyWageWarning">Please enter a valid hourly wage above $0</div>
+            </div>
+
+            <div class="form-group" id="hoursGroup" style="display: none;">
+                <label for="hoursPerWeek">
+                    Regular Hours per Week
+                    <span class="tooltip-inline" id="tt-hoursPerWeek" tabindex="0" aria-label="Standard work hours per week (overtime calculated separately)" data-tooltip="Standard work hours per week (overtime calculated separately)" >?</span>
+                </label>
+                <input type="number" id="hoursPerWeek" class="form-control" placeholder="40" min="1" max="80" value="40" aria-describedby="tt-hoursPerWeek">
+                <div class="hourly-warning" id="hoursWarning">Hours per week must be between 1 and 80</div>
+            </div>
+
+            <!-- Overtime Section -->
+            <div class="form-group" id="overtimeGroup" style="display: none;">
+                <label for="overtimeHours">
+                    Overtime Hours per Week
+                    <span class="tooltip-inline" id="tt-overtimeHours" tabindex="0" aria-label="Hours worked over 40 per week, typically paid at 1.5x rate" data-tooltip="Hours worked over 40 per week, typically paid at 1.5x rate" >?</span>
+                </label>
+                <input type="number" id="overtimeHours" class="form-control" placeholder="0" min="0" max="40" aria-describedby="tt-overtimeHours">
+            </div>
+
+            <div class="form-group" id="overtimeRateGroup" style="display: none;">
+                <label for="overtimeRate">
+                    Overtime Multiplier
+                    <span class="tooltip-inline" id="tt-overtimeRate" tabindex="0" aria-label="Overtime pay multiplier (1.5 = time and a half)" data-tooltip="Overtime pay multiplier (1.5 = time and a half)" >?</span>
+                </label>
+                <input type="number" id="overtimeRate" class="form-control" placeholder="1.5" min="1" max="3" step="0.1" value="1.5" aria-describedby="tt-overtimeRate">
+            </div>
+
+            <div class="form-group" id="doubleTimeGroup" style="display: none;">
+                <label for="doubleTimeHours">
+                    Double Time Hours (2.0x)
+                    <span class="tooltip-inline" id="tt-doubleTimeHours" tabindex="0" aria-label="Hours worked beyond 12 in a day or other specific conditions (2.0x rate)" data-tooltip="Hours worked beyond 12 in a day or other specific conditions (2.0x rate)" >?</span>
+                </label>
+                <input type="number" id="doubleTimeHours" class="form-control" placeholder="0" min="0" max="100" step="0.5" aria-describedby="tt-doubleTimeHours">
+            </div>
+
+            <div class="form-group" id="otFreqGroup" style="grid-column: span 2; display: none;">
+                <label for="overtimeFrequency">Overtime Frequency</label>
+                <select id="overtimeFrequency" class="form-control">
+                    <option value="every_paycheck">I work this OT every paycheck</option>
+                    <option value="one_off">This is a one-off / occasional OT check</option>
+                </select>
+            </div>
+
+            <!-- Reverse Calculator Input -->
+            <div class="form-group" id="reverseGroup" style="display: none;">
+                <div style="grid-column: 1 / -1; background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 12px; border-radius: 6px; margin-bottom: 15px;">
+                    <small style="color: var(--pc-text-main); font-weight: 500; font-size: 0.9rem;">
+                        &#128161; <b>How this works:</b> Type the exact amount of cash you want to take home. The system will calculate the required Gross Salary based on your inputs.
+                    </small>
+                </div>
+                <label for="desiredNetPay">
+                    Desired Net Pay
+                    <span class="tooltip-inline" id="tt-desiredNetPay" tabindex="0" aria-label="Enter the take-home pay you want, and we'll calculate the required gross salary." data-tooltip="Enter the take-home pay you want, and we'll calculate the required gross salary." >?</span>
+                </label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="desiredNetPay" class="form-control" placeholder="4,000" inputmode="decimal" style="flex: 2;" aria-describedby="tt-desiredNetPay">
+                    <select id="desiredNetFrequency" class="form-control" style="flex: 1;">
+                        <option value="12">Monthly</option>
+                        <option value="26">Bi-Weekly</option>
+                        <option value="52">Weekly</option>
+                        <option value="1">Annually</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Pay Frequency -->
+            <div class="form-group">
+                <label for="payFrequency">
+                    Pay Frequency
+                    <span class="tooltip-inline" id="tt-payFrequency" tabindex="0" aria-label="How often you receive paychecks" data-tooltip="How often you receive paychecks" >?</span>
+                </label>
+                <select id="payFrequency" class="form-control" aria-describedby="tt-payFrequency">
+                    <option value="26">Bi-Weekly (26 pays/year)</option>
+                    <option value="24">Semi-Monthly (24 pays/year)</option>
+                    <option value="52">Weekly (52 pays/year)</option>
+                    <option value="12">Monthly (12 pays/year)</option>
+                    <option value="13">Quad-Weekly (13 pays/year)</option>
+                    <option value="4">Quarterly (4 pays/year)</option>
+                    <option value="1">Annually (1 pay/year)</option>
+                </select>
+            </div>
+
+            <!-- Additional Income -->
+            <div class="form-group" id="bonusAmountGroup">
+                <label for="bonusAmount">
+                    Bonus Amount ($ per pay)
+                    <span class="tooltip-inline" id="tt-bonusAmount" tabindex="0" aria-label="Enter bonus amount received each pay period" data-tooltip="Enter bonus amount received each pay period" >?</span>
+                </label>
+                <div class="bonus-input-wrapper" style="display: flex; gap: 8px;">
+                    <input type="number" id="bonusAmount" class="form-control" placeholder="0" min="0" step="10" aria-describedby="tt-bonusAmount" style="flex: 1;">
+                    <button type="button" class="btn-edit-freq" data-target="bonusFrequencyGroup" title="Edit Frequency" aria-label="Edit Bonus Frequency">⚙️</button>
+                </div>
+            </div>
+
+            <div class="form-group" id="bonusFrequencyGroup" style="display: none;">
+                <label for="bonusFrequency">
+                    Bonus Frequency
+                    <span class="tooltip-inline" id="tt-bonusFrequency" tabindex="0" aria-label="Is this bonus received every paycheck, or is it a one-time event?" data-tooltip="Is this bonus received every paycheck, or is it a one-time event?" >?</span>
+                </label>
+                <select id="bonusFrequency" class="form-control" aria-describedby="tt-bonusFrequency">
+                    <option value="one_off" selected>One-Time Event</option>
+                    <option value="recurring">Every Paycheck</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="bonusTaxGroup">
+                <label for="bonusTaxMethod">
+                    Bonus Tax Method
+                    <span class="tooltip-inline" id="tt-bonusTaxMethod" tabindex="0" aria-label="Aggregate: added to salary; Supplemental: flat 22%" data-tooltip="Aggregate: added to salary; Supplemental: flat 22%" >?</span>
+                </label>
+                <select id="bonusTaxMethod" class="form-control" aria-describedby="tt-bonusTaxMethod">
+                    <option value="aggregate">Tax: Aggregate</option>
+                    <option value="supplemental">Tax: Flat %</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="commissionGroup">
+                <label for="commissionAmount">
+                    Commission Amount ($ per pay)
+                    <span class="tooltip-inline" id="tt-commissionAmount" tabindex="0" aria-label="Additional commission received each pay period" data-tooltip="Additional commission received each pay period" >?</span>
+                </label>
+                <input type="number" id="commissionAmount" class="form-control" placeholder="0" min="0" step="10" aria-describedby="tt-commissionAmount">
+            </div>
+
+            <div class="form-group" id="cashTipsGroup">
+                <label for="cashTips">
+                    Cash Tips (Already Received) ($)
+                    <span class="tooltip-inline" id="tt-cashTips" tabindex="0" aria-label="Tips already in your pocket. We calculate the taxes due on them, but do NOT add them to your paycheck payout." data-tooltip="Tips already in your pocket. We calculate the taxes due on them, but do NOT add them to your paycheck payout.">?</span>
+                </label>
+                <div class="bonus-input-wrapper" style="display: flex; gap: 8px;">
+                    <input type="number" id="cashTips" class="form-control" placeholder="0" min="0" step="10" aria-describedby="tt-cashTips" style="flex: 1;">
+                    <button type="button" class="btn-edit-freq" data-target="cashTipsFrequencyWrapper" title="Edit Frequency" aria-label="Edit Cash Tips Frequency">⚙️</button>
+                </div>
+                <div id="cashTipsFrequencyWrapper" style="display: none; margin-top: 8px;">
+                    <select id="cashTipsFrequency" class="form-control" style="width: 100%;">
+                        <option value="recurring" selected>Every Paycheck</option>
+                        <option value="one_off">One-Time Event</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tax Information Section -->
+    <div class="card">
+        <h2 class="card-title">Tax Information</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="filingStatus">
+                    Filing Status
+                    <span class="tooltip-inline" id="tt-filingStatus" tabindex="0" aria-label="Your tax filing status affects tax brackets and standard deduction" data-tooltip="Your tax filing status affects tax brackets and standard deduction" >?</span>
+                </label>
+                <select id="filingStatus" class="form-control" aria-describedby="tt-filingStatus">
+                    <option value="">-- Select Filing Status --</option>
+                    <!-- JS will auto-select the first valid status -->
+                </select>
+            </div>
+
+            <div class="form-group" id="multipleJobsGroup">
+                <label class="checkbox-label" style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" id="multipleJobsCheckbox" style="margin-top: 4px;">
+                    <span style="font-size: 0.9rem;">Multiple Jobs or Spouse Works (W-4 Step 2c)
+                        <span class="tooltip-inline" tabindex="0" aria-label="Check this if you hold more than one job or your spouse also works. The IRS requires higher withholding in this case." data-tooltip="Check this if you hold more than one job or your spouse also works. The IRS requires higher withholding in this case.">?</span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="dependents">
+                    Number of Dependents
+                    <span class="tooltip-inline" id="tt-dependents" tabindex="0" aria-label="Qualifying dependents for tax purposes (affects withholding)" data-tooltip="Qualifying dependents for tax purposes (affects withholding)" >?</span>
+                </label>
+                <input type="number" id="dependents" class="form-control" placeholder="0" min="0" max="50" value="0" aria-describedby="tt-dependents">
+            </div>
+
+            <div class="form-group" id="localResidencyGroup">
+                <label for="localResidency">
+                    Local City Residency
+                    <span class="tooltip-inline" id="tt-localResidency" tabindex="0" aria-label="Do you live in the city where you work? Affects Detroit, Philly, OH taxes." data-tooltip="Do you live in the city where you work? Affects Detroit, Philly, OH taxes." >?</span>
+                </label>
+                <select id="localResidency" class="form-control" aria-describedby="tt-localResidency">
+                    <option value="resident">I Live in this City (Resident)</option>
+                    <option value="non_resident">I Only Work Here (Non-Resident)</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="nonResidentAllocationGroup">
+                <label for="nonResidentAllocation">
+                    City Work Allocation (%)
+                    <span class="tooltip-inline" id="tt-nonResidentAllocation" tabindex="0" aria-label="If Non-Resident, what percentage of your time is physically worked inside city limits? (0-100)" data-tooltip="If Non-Resident, what percentage of your time is physically worked inside city limits? (0-100)" >?</span>
+                </label>
+                <input type="number" id="nonResidentAllocation" class="form-control" placeholder="100" min="0" max="100" value="100" aria-describedby="tt-nonResidentAllocation">
+            </div>
+
+
+
+            <div class="form-group" id="employerSizeContainer" style="display: none; align-items: center; grid-column: span 2;">
+                <label class="checkbox-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" id="employerSizeOver25">
+                    <span style="font-size: 0.9rem;">My employer has 25 or more employees (e.g., MA PFML)</span>
+                </label>
+            </div>
+
+            <div class="form-group" style="grid-column: span 2;">
+                <label for="w4OtherIncomeAnnual">
+                    Other Annual Income (W-4 Step 4a) ($)
+                    <span class="tooltip-inline" id="tt-w4OtherIncomeAnnual" tabindex="0" aria-label="Dividends, interest, or other income not from jobs. Adds to your tax base to avoid underpayment." data-tooltip="Dividends, interest, or other income not from jobs. Adds to your tax base to avoid underpayment." >?</span>
+                </label>
+                <input type="number" id="w4OtherIncomeAnnual" class="form-control" placeholder="0" min="0" step="100" aria-describedby="tt-w4OtherIncomeAnnual">
+            </div>
+
+            <div class="form-group" style="grid-column: span 2;">
+                <label for="w4DeductionsAnnual">
+                    Other Deductions (W-4 Step 4b) ($)
+                    <span class="tooltip-inline" id="tt-w4DeductionsAnnual" tabindex="0" aria-label="If you expect to claim deductions other than the standard deduction (like mortgage interest)." data-tooltip="If you expect to claim deductions other than the standard deduction (like mortgage interest)." >?</span>
+                </label>
+                <input type="number" id="w4DeductionsAnnual" class="form-control" placeholder="0" min="0" step="100" aria-describedby="tt-w4DeductionsAnnual">
+            </div>
+        </div>
+
+        <!-- Tax Exemptions -->
+        <div class="exemptions-section" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--pc-border);">
+            <h3 style="font-size: 1rem; margin-bottom: 12px; color: var(--pc-text-main); font-weight: 600;">Tax Exemptions</h3>
+            <div class="exemptions-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                <label class="checkbox-label" style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" id="exemptSS" style="margin-top: 4px;" aria-describedby="tt-exemptSS">
+                    <span style="font-size: 0.9rem;">Exempt from Social Security Tax
+                        <span class="tooltip-inline" id="tt-exemptSS" tabindex="0" aria-label="Certain visa types (F1, J1) or specific religious exemptions may apply." data-tooltip="Certain visa types (F1, J1) or specific religious exemptions may apply." >?</span>
+                    </span>
+                </label>
+
+                <label class="checkbox-label" style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" id="exemptMedicare" style="margin-top: 4px;" aria-describedby="tt-exemptMedicare">
+                    <span style="font-size: 0.9rem;">Exempt from Medicare Tax
+                        <span class="tooltip-inline" id="tt-exemptMedicare" tabindex="0" aria-label="Typically exempt only if Social Security exempt." data-tooltip="Typically exempt only if Social Security exempt." >?</span>
+                    </span>
+                </label>
+
+                <label class="checkbox-label" style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" id="exemptState" style="margin-top: 4px;" aria-describedby="tt-exemptState">
+                    <span id="exemptStateLabel" style="font-size: 0.9rem;">Exempt from State Tax
+                        <span class="tooltip-inline" id="tt-exemptState" tabindex="0" aria-label="Check if you have a state-specific exemption certificate on file." data-tooltip="Check if you have a state-specific exemption certificate on file." >?</span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Options Toggle -->
+    <div class="card">
+        <div class="advanced-toggle" id="advancedToggle">
+            <div class="advanced-toggle-header">
+                <span>Advanced Options &amp; Deductions</span>
+                <span class="toggle-icon">&#9654;</span>
+            </div>
+        </div>
+
+        <div class="advanced-options" id="advancedOptions">
+            <div class="advanced-options-content" id="calculatorForm">
+                <!-- Pre-tax Deductions (God Engine Phase 1) -->
+                <div class="deduction-section">
+                    <h3>Pre-tax Deductions ($ per pay)</h3>
+                    <p class="help-text">Deductions are treated differently for FICA and specific State tax codes.</p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="pretaxRetirement">
+                                Retirement / 401(k) ($)
+                                <span class="tooltip-inline" id="tt-pretaxRetirement" tabindex="0" aria-label="Reduces Federal/State tax, but NOT FICA. Disallowed in PA." data-tooltip="Reduces Federal/State tax, but NOT FICA. Disallowed in PA." >?</span>
+                            </label>
+                            <input type="text" id="pretaxRetirement" class="form-control" placeholder="0" aria-describedby="tt-pretaxRetirement">
+                        </div>
+                        <div class="form-group">
+                            <label for="pretaxHealth">
+                                Health / FSA / HSA ($)
+                                <span class="tooltip-inline" id="tt-pretaxHealth" tabindex="0" aria-label="Reduces ALL taxes (FICA, Federal, State)." data-tooltip="Reduces ALL taxes (FICA, Federal, State)." >?</span>
+                            </label>
+                            <input type="text" id="pretaxHealth" class="form-control" placeholder="0" aria-describedby="tt-pretaxHealth">
+                        </div>
+                        <div class="form-group">
+                            <label for="pretaxCommuter">
+                                Commuter / Transit ($)
+                                <span class="tooltip-inline" id="tt-pretaxCommuter" tabindex="0" aria-label="Reduces Federal/FICA, but disallowed in some states (e.g., NJ)." data-tooltip="Reduces Federal/FICA, but disallowed in some states (e.g., NJ)." >?</span>
+                            </label>
+                            <input type="text" id="pretaxCommuter" class="form-control" placeholder="0" aria-describedby="tt-pretaxCommuter">
+                        </div>
+                        <div class="form-group">
+                            <label for="ytd401k">
+                                Year-to-date 401(k) Contributions ($)
+                                <span class="tooltip-inline" id="tt-ytd401k" tabindex="0" aria-label="Total 401(k) contributions already made this calendar year. Helps enforce annual limits." data-tooltip="Total 401(k) contributions already made this calendar year. Helps enforce annual limits." >?</span>
+                            </label>
+                            <input type="text" id="ytd401k" class="form-control" placeholder="0" inputmode="decimal" pattern="[0-9,.]*" aria-describedby="tt-ytd401k currencyHint">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post-tax Deductions -->
+                <div class="deduction-section">
+                    <h3>Post-tax Deductions ($ per pay)</h3>
+                    <p class="help-text">These are taken from your pay after taxes are calculated</p>
+                    <div id="posttaxDeductions">
+                        <div class="deduction-row">
+                            <input type="text" placeholder="Union Dues" class="deduction-name">
+                            <input type="number" placeholder="50" min="0" step="10" class="deduction-amount">
+                            <button type="button" class="btn-remove">&times;</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-small" id="addPosttaxBtn">+ Add Post-tax Deduction</button>
+                </div>
+
+                <!-- Additional Withholding -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="extraFederal">
+                            Extra Federal Withholding ($ per pay)
+                            <span class="tooltip-inline" id="tt-extraFederal" tabindex="0" aria-label="Additional federal tax to withhold per paycheck" data-tooltip="Additional federal tax to withhold per paycheck" >?</span>
+                        </label>
+                        <input type="number" id="extraFederal" class="form-control" placeholder="0" min="0" step="10" aria-describedby="tt-extraFederal">
+                        <small class="input-helper">Additional $ withheld per check</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="extraState">
+                            Extra State Withholding ($ per pay)
+                            <span class="tooltip-inline" id="tt-extraState" tabindex="0" aria-label="Additional state tax to withhold per paycheck" data-tooltip="Additional state tax to withhold per paycheck" >?</span>
+                        </label>
+                        <input type="number" id="extraState" class="form-control" placeholder="0" min="0" step="10" aria-describedby="tt-extraState">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ytdGross">
+                            Year-to-date Gross Pay ($)
+                            <span class="tooltip-inline" id="tt-ytdGross" tabindex="0" aria-label="Total gross income earned this year (affects Social Security cap)" data-tooltip="Total gross income earned this year (affects Social Security cap)" >?</span>
+                        </label>
+                        <input type="number" id="ytdGross" class="form-control" placeholder="0" min="0" step="1000" aria-describedby="tt-ytdGross">
+                    </div>
+                    <div class="form-group">
+                        <label for="ytdFicaWages">
+                            Year-to-date FICA Wages
+                            <span class="tooltip-inline" id="tt-ytdFicaWages" tabindex="0" aria-label="Wages already subject to Social Security & Medicare this year (Gross minus pre-tax Health/FSA)." data-tooltip="Wages already subject to Social Security & Medicare this year (Gross minus pre-tax Health/FSA)." >?</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">$</span>
+                            <input type="number" id="ytdFicaWages" class="form-control" placeholder="0" min="0" step="100" aria-describedby="tt-ytdFicaWages">
+                        </div>
+                    </div>
+                    <div id="ytdAdditionalContainer" style="display: contents;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tax Savings Simulator Card -->
+        <div class="card simulator-card" id="simulatorCard">
+            <h2 class="card-title">&#128161; Tax Savings Simulator</h2>
+            <p class="help-text" style="margin-bottom: 20px;">Move the slider to see how increasing your pre-tax contributions (401k/HSA) reduces your tax bill.</p>
+            
+            <div class="form-group">
+                <label for="simSlider">
+                    Simulate Extra 401(k) / Retirement Contribution: <span id="simSliderVal" style="color: var(--pc-primary); font-weight: 800;">$0</span>
+                </label>
+                <input type="range" id="simSlider" min="0" max="1000" step="10" value="0" style="width: 100%; margin: 15px 0; cursor: pointer;">
+                
+                <div class="simulator-results" id="simDisplay" style="margin-top: 15px; padding: 20px; background: var(--pc-bg); border-radius: 8px; border-left: 4px solid var(--pc-success); line-height: 1.6;">
+                    If you contribute <strong id="simExtra">$0</strong> more to your 401(k), 
+                    you save <strong id="simTaxSaved" style="color: var(--pc-success);">$0</strong> in taxes, 
+                    and your new net pay becomes <strong id="simNewNet">$0</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button type="button" class="btn btn-primary" id="calculateBtn">Calculate Paycheck</button>
+            <button type="button" class="btn btn-secondary" id="resetBtn">Reset Form</button>
+            <button type="button" class="btn btn-secondary" id="shareResultsBtn">&#128228; Share Results</button>
+        </div>
+
+        <!-- Privacy Trust Shield -->
+        <div class="trust-shield">
+            <span class="shield-icon">&#128274;</span>
+            <span class="shield-text">Your tax inputs are never sent to any server. Chart and PDF libraries load from public CDNs (no salary data is shared).</span>
+        </div>
+
+        <div role="alert" aria-live="assertive" class="warning-message" id="warningMessage" style="display:none;">
+            &#9888; Your deductions exceed your gross pay
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div class="results-section print-section" id="resultsSection">
+
+        <!-- 'Hero' Net Pay Card -->
+        <div class="card net-pay-hero">
+            <div class="net-pay-display">
+                <div class="net-pay-item">
+                    <span class="label">Current Take-Home Pay</span>
+                    <span class="value" id="netPayCurrent" aria-live="polite" aria-atomic="true">$0</span>
+                </div>
+                <div class="net-pay-item">
+                    <span class="label">Annual Net Projection</span>
+                    <span class="value" id="netPayAnnual" aria-live="polite" aria-atomic="true">$0</span>
+                </div>
+            </div>
+        </div>
+        <!-- Salary Breakdown (Equivalency Table) -->
+        <div class="card" id="salaryBreakdownCard">
+            <h2 class="card-title">Salary Breakdown (Equivalency Table)</h2>
+            <div class="table-responsive">
+                <table class="pay-stub-table">
+                    <thead>
+                        <tr>
+                            <th>Time Period</th>
+                            <th>Gross Pay</th>
+                            <th>Net Pay (Take-Home)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salaryBreakdownBody">
+                        <!-- Populated by ui-handler.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pay Stub -->
+        <div class="card pay-stub" id="payStub">
+            <h2 class="card-title">Pay Stub - Detailed Breakdown</h2>
+            <div class="pay-stub-header">
+                <div class="pay-period-info">
+                    <div class="info-item">
+                        <span class="label">Pay Period:</span>
+                        <span class="value" id="payPeriodDisplay">Current Period</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Pay Frequency:</span>
+                        <span class="value" id="payFrequencyDisplay">Bi-Weekly</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pay-stub-content">
+                <!-- Earnings -->
+                <div class="pay-stub-section">
+                    <h3>Earnings</h3>
+                    <div class="table-responsive">
+                        <table class="pay-stub-table">
+                            <thead><tr><th>Description</th><th>Current</th><th>Annual</th></tr></thead>
+                            <tbody id="earningsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pre-tax Deductions -->
+                <div class="pay-stub-section" id="pretaxSection" style="display:none;">
+                    <h3>Pre-tax Deductions</h3>
+                    <div class="table-responsive">
+                        <table class="pay-stub-table">
+                            <thead><tr><th>Description</th><th>Current</th><th>Annual</th></tr></thead>
+                            <tbody id="pretaxTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Taxes -->
+                <div class="pay-stub-section">
+                    <h3>Taxes</h3>
+                    <div class="table-responsive">
+                        <table class="pay-stub-table">
+                            <thead><tr><th>Description</th><th>Current</th><th>Rate</th><th>Annual</th></tr></thead>
+                            <tbody id="taxesTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Post-tax Deductions -->
+                <div class="pay-stub-section" id="posttaxSection" style="display:none;">
+                    <h3>Post-tax Deductions</h3>
+                    <div class="table-responsive">
+                        <table class="pay-stub-table">
+                            <thead><tr><th>Description</th><th>Current</th><th>Annual</th></tr></thead>
+                            <tbody id="posttaxTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Tax Rate Summary -->
+        <div class="card" id="taxRates">
+            <h2 class="card-title">Tax Rate Analysis</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-label">
+                        Effective Tax Rate
+                        <span class="tooltip-inline" id="tt-effectiveTaxRate" tabindex="0" aria-label="Total taxes &divide; gross income" data-tooltip="Total taxes &divide; gross income" >?</span>
+                    </div>
+                    <div class="result-value" id="effectiveTaxRate">0%</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">
+                        Marginal Tax Rate
+                        <span class="tooltip-inline" id="tt-marginalTaxRate" tabindex="0" aria-label="Tax rate on the next $100 you earn (averaged to smooth micro-cliffs)" data-tooltip="Tax rate on the next $100 you earn (averaged to smooth micro-cliffs)" >?</span>
+                    </div>
+                    <div class="result-value" id="marginalTaxRate">0%</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">
+                        Take-home %
+                        <span class="tooltip-inline" id="tt-takeHomePercentage" tabindex="0" aria-label="Percentage of gross pay you keep" data-tooltip="Percentage of gross pay you keep" >?</span>
+                    </div>
+                    <div class="result-value positive" id="takeHomePercentage">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Where Your Money Goes -->
+        <div class="card" id="moneyBreakdownCard">
+            <h2 class="card-title">Where Your Money Goes</h2>
+            <div class="money-breakdown" id="moneyBreakdown"></div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="card">
+            <h2 class="card-title">Visual Analysis</h2>
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <h3>Income Distribution</h3>
+                    <div class="chart-container">
+                        <div class="chart-placeholder" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--pc-text-muted);pointer-events:none;">Calculate your pay to see the breakdown</div>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Tax Breakdown</h3>
+                    <div class="chart-container">
+                        <div class="chart-placeholder" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--pc-text-muted);pointer-events:none;">Calculate to view chart</div>
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-wrapper chart-full-width">
+                    <h3>Monthly Net Pay Projection</h3>
+                    <div class="chart-container">
+                        <div class="chart-placeholder" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--pc-text-muted);pointer-events:none;">Calculate to view chart</div>
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Indicators -->
+        <div class="card">
+            <h2 class="card-title">Annual Limits &amp; Progress</h2>
+            <div class="progress-section">
+                <div class="progress-item">
+                    <div class="result-label">Social Security Wage Cap Usage</div>
+                    <div class="progress-bar"><div class="progress-fill" id="ssProgress"></div></div>
+                    <small class="result-label" id="ssProgressText">$0 of $0 (0%)</small>
+                </div>
+                <div class="progress-item">
+                    <div class="result-label">Additional Medicare Threshold</div>
+                    <div class="progress-bar"><div class="progress-fill" id="medicareProgress"></div></div>
+                    <small class="result-label" id="medicareProgressText">$0 of threshold (0%)</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tax Saving Tips -->
+        <div class="tip-box" id="taxTip">
+            <span class="tip-icon">&#128161;</span>
+            <strong>Tax Saving Tip:</strong> <span id="tipContent"></span>
+        </div>
+
+        <!-- Sample Monthly Budget (50/30/20 Rule) -->
+        <div class="card lifestyle-insights" id="lifestyleInsights" style="display:none;">
+            <h2 class="card-title">&#128176; Sample Monthly Budget (50/30/20 Rule)</h2>
+            <div id="lifestyleContent" class="lifestyle-grid"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card action-buttons" id="actionButtons">
+            <h2 class="card-title">Export &amp; Save Options</h2>
+            <div class="button-group">
+                <button type="button" class="btn btn-primary" id="downloadPdfBtn">&#128196; Download PDF Report</button>
+                <button type="button" class="btn btn-secondary" id="exportCsvBtn">&#128202; Export to Excel (CSV)</button>
+                <button type="button" class="btn btn-secondary" id="yearlyProjectionBtn">&#128202; Yearly Projection</button>
+                <button type="button" class="btn btn-secondary" id="compareJobBtn">&#9878; Compare Offers</button>
+                <button type="button" class="btn btn-secondary" id="printPaystubBtn">&#128424; Print Pay Stub</button>
+                <button type="button" class="btn btn-secondary" id="w4AssistantBtn">&#128196; W-4 Assistant</button>
+            </div>
+        </div>
+
+        <!-- Save Calculation Section -->
+        <div class="card save-calculation-card" id="saveSection" style="display:none;">
+            <h2 class="card-title">Save This Calculation</h2>
+            <div class="save-form">
+                <label for="calculationNote">Add a note (optional)</label>
+                <textarea id="calculationNote" class="form-control" rows="3" placeholder="e.g., My current job salary, After promotion, With overtime..."></textarea>
+                <small class="form-text">Add a personal note to remember this calculation</small>
+                <div class="save-buttons">
+                    <button type="button" class="btn btn-success" id="saveCalcBtn">&#128190; Save to History</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultsLiveRegion" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+    </div> <!-- End Results Section -->
+
+    <!-- Saved Calculations Display (Moved outside Results Section) -->
+    <div class="card saved-calculations-display" id="savedCalculationsDisplay" style="display:none;">
+        <h2 class="card-title">Saved Calculations</h2>
+        <div class="privacy-notice">
+            <small>&#128274; Your data is only stored in your browser and never sent to our servers.</small>
+        </div>
+        <div id="savedCalculationsList"></div>
+        <div class="saved-calculations-actions">
+            <button type="button" class="btn btn-secondary" id="clearHistoryBtn">Clear All History</button>
+        </div>
+    </div>
+
+    <!-- Privacy Notice -->
+    <div class="privacy-note">
+        <p>&#128274; All calculations are performed locally in your browser. No personal information is stored or transmitted.</p>
+        <p style="margin-top:8px;font-size:0.8rem;">&#9888; This tool is for educational and informational purposes only. It is not financial or tax advice. Always consult a qualified tax professional.</p>
+    </div>
+
+
+<!-- Yearly Projection Modal -->
+<div class="modal-overlay" id="projectionModal" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title" id="projModalTitle">&#128202; Yearly Projection Calculator</h2>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="projectionYears">How many years to project?</label>
+                <input type="number" id="projectionYears" class="form-control" min="1" max="50" value="5" placeholder="5">
+            </div>
+            <div class="projection-result" id="projectionResult" style="display:none;">
+                <div class="projection-value" id="projectionAmount">$0</div>
+                <div class="projection-subtitle" id="projectionSubtitle">Total take-home pay over X years</div>
+                <div class="projection-note"><small>* Based on today's tax rates.</small></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="calcProjectionBtn">Calculate Projection</button>
+            <button type="button" class="btn btn-secondary" id="closeProjectionBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Job Comparison Modal -->
+<div class="modal-overlay" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-content" style="max-width: 650px;">
+        <div class="modal-header">
+            <h2 class="modal-title" id="compareModalTitle">&#9878; Side-by-Side Job Comparison</h2>
+        </div>
+        <div class="modal-body">
+            <p class="help-text" style="margin-bottom: 20px;">Compare your current results (Job A) with a potential new offer (Job B) using identical deductions and filing status.</p>
+            
+            <div class="form-group" style="margin-bottom: 25px; background: var(--pc-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--pc-border);">
+                <label for="compareSalaryB" style="font-weight: 700;">Job B: Annual Gross Salary ($)</label>
+                <input type="text" id="compareSalaryB" class="form-control" placeholder="85,000" inputmode="decimal">
+                <small class="input-helper">We will use your current deductions/state to calculate the net pay for Job B.</small>
+            </div>
+
+            <div id="compareResults">
+                <!-- Comparison Table Injected Here -->
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="runComparisonBtn">Compare Jobs</button>
+            <button type="button" class="btn btn-secondary" id="closeCompareBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- W-4 Assistant Modal -->
+<div class="modal-overlay" id="w4Modal" role="dialog" aria-modal="true" aria-labelledby="w4ModalTitle">
+    <div class="modal-content" style="max-width: 600px;">
+        <div class="modal-header">
+            <h2 class="modal-title" id="w4ModalTitle">&#128196; Form W-4 Assistant</h2>
+        </div>
+        <div class="modal-body">
+            <p style="margin-bottom: 20px; font-size: 0.95rem; color: var(--pc-text-muted);">Use these values to fill out your 2026 IRS Form W-4 based on your current calculation.</p>
+            
+            <div class="w4-guide">
+                <div class="w4-step">
+                    <div class="w4-step-num">Step 1(c)</div>
+                    <div class="w4-step-desc">
+                        <strong>Filing Status:</strong><br>
+                        <span id="w4FilingStatus" class="w4-highlight">---</span>
+                    </div>
+                </div>
+
+                <div class="w4-step">
+                    <div class="w4-step-num">Step 3</div>
+                    <div class="w4-step-desc">
+                        <strong>Claim Dependent Credit:</strong><br>
+                        <span id="w4Dependents" class="w4-highlight">---</span>
+                        <div style="font-size: 0.8rem; margin-top: 4px; opacity: 0.8;">(Number of dependents &times; <span id="w4DepAmountText">$0</span>)</div>
+                    </div>
+                </div>
+
+                <div class="w4-step">
+                    <div class="w4-step-num">Step 4(a)</div>
+                    <div class="w4-step-desc">
+                        <strong>Other Income (not from jobs):</strong><br>
+                        <span id="w4OtherIncome" class="w4-highlight">---</span>
+                        <div style="font-size: 0.8rem; margin-top: 4px; opacity: 0.8;">(Annual amount)</div>
+                    </div>
+                </div>
+
+                <div class="w4-step">
+                    <div class="w4-step-num">Step 4(b)</div>
+                    <div class="w4-step-desc">
+                        <strong>Other Deductions:</strong><br>
+                        <span id="w4DeductionsUI" class="w4-highlight">---</span>
+                        <div style="font-size: 0.8rem; margin-top: 4px; opacity: 0.8;">(Annual amount for itemized deductions)</div>
+                    </div>
+                </div>
+
+                <div class="w4-step">
+                    <div class="w4-step-num">Step 4(c)</div>
+                    <div class="w4-step-desc">
+                        <strong>Extra Withholding:</strong><br>
+                        <span id="w4ExtraFederal" class="w4-highlight">---</span>
+                        <div style="font-size: 0.8rem; margin-top: 4px; opacity: 0.8;">(Per pay period amount)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px; padding: 12px; background: rgba(59, 130, 246, 0.1); border-radius: 6px; border: 1px solid rgba(59, 130, 246, 0.2);">
+                <small style="color: var(--pc-text-main); line-height: 1.4; display: block;">
+&#9888; <b>Note:</b> This assistant provides a simplified guide based on the information entered. For complex tax situations (multiple jobs, high investment income), please consult a tax professional or the IRS.gov withholding estimator.
+                </small>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="closeW4Btn">Close Assistant</button>
+        </div>
+    </div>
+</div>
+
+</div> <!-- End of .pc-calculator-wrapper -->
+
+
+
+

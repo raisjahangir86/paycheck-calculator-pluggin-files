@@ -1,0 +1,21 @@
+{
+  "stateName": "Illinois",
+  "stateSlug": "illinois",
+  "year": 2026,
+  "state": {
+    "type": "flat",
+    "rate": 0.0495,
+    "allowances": {
+      "personal": {
+        "single": 2850,
+        "married": 5700,
+        "married_separate": 2850,
+        "head": 2850
+      },
+      "dependent": 2850,
+      "phaseOutThreshold": { "single": 250000, "married": 500000, "married_separate": 250000, "head": 250000 },
+      "phaseOutStep": 2500,
+      "reductionPerStep": 2850
+    }
+  }
+}

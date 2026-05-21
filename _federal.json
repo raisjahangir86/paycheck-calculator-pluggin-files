@@ -1,0 +1,99 @@
+{
+  "year": 2026,
+  "VALID_FILING_STATUSES": ["single", "married", "married_separate", "head"],
+  "FILING_STATUSES_LABELED": [
+    { "value": "single",           "label": "Single" },
+    { "value": "married",          "label": "Married Filing Jointly" },
+    { "value": "married_separate", "label": "Married Filing Separately" },
+    { "value": "head",             "label": "Head of Household" }
+  ],
+  "FEDERAL_BRACKETS": {
+    "single": [
+      { "min": 0,       "max": 11925,   "rate": 0.10 },
+      { "min": 11925,   "max": 48475,   "rate": 0.12 },
+      { "min": 48475,   "max": 103350,  "rate": 0.22 },
+      { "min": 103350,  "max": 197300,  "rate": 0.24 },
+      { "min": 197300,  "max": 250525,  "rate": 0.32 },
+      { "min": 250525,  "max": 626350,  "rate": 0.35 },
+      { "min": 626350,  "max": null,    "rate": 0.37 }
+    ],
+    "married": [
+      { "min": 0,       "max": 23850,   "rate": 0.10 },
+      { "min": 23850,   "max": 96950,   "rate": 0.12 },
+      { "min": 96950,   "max": 206700,  "rate": 0.22 },
+      { "min": 206700,  "max": 394600,  "rate": 0.24 },
+      { "min": 394600,  "max": 501050,  "rate": 0.32 },
+      { "min": 501050,  "max": 1002100, "rate": 0.35 },
+      { "min": 1002100, "max": null,    "rate": 0.37 }
+    ],
+    "married_separate": [
+      { "min": 0,       "max": 11925,   "rate": 0.10 },
+      { "min": 11925,   "max": 48475,   "rate": 0.12 },
+      { "min": 48475,   "max": 103350,  "rate": 0.22 },
+      { "min": 103350,  "max": 197300,  "rate": 0.24 },
+      { "min": 197300,  "max": 250525,  "rate": 0.32 },
+      { "min": 250525,  "max": 501050,  "rate": 0.35 },
+      { "min": 501050,  "max": null,    "rate": 0.37 }
+    ],
+    "head": [
+      { "min": 0,       "max": 16700,   "rate": 0.10 },
+      { "min": 16700,   "max": 63100,   "rate": 0.12 },
+      { "min": 63100,   "max": 104800,  "rate": 0.22 },
+      { "min": 104800,  "max": 197300,  "rate": 0.24 },
+      { "min": 197300,  "max": 250525,  "rate": 0.32 },
+      { "min": 250525,  "max": 626350,  "rate": 0.35 },
+      { "min": 626350,  "max": null,    "rate": 0.37 }
+    ]
+  },
+  "STANDARD_DEDUCTION": {
+    "single": 16100,
+    "married": 32200,
+    "married_separate": 16100,
+    "head": 24150
+  },
+  "DEPENDENT_CREDIT": 2200,
+  "SS_RATE": 0.062,
+  "SS_WAGE_BASE": 184500,
+  "MEDICARE_RATE": 0.0145,
+  "MEDICARE_ADDITIONAL_RATE": 0.009,
+  "MEDICARE_ADDITIONAL_THRESHOLD": {
+    "single": 200000,
+    "married": 250000,
+    "married_separate": 125000,
+    "head": 200000,
+    "employer_mandate": 200000
+  },
+  "FEDERAL_SUPPLEMENTAL": {
+    "threshold": 1000000,
+    "lowRate": 0.22,
+    "highRate": 0.37
+  },
+  "STATUTORY_LIMITS": {
+    "MAX_COMMUTER_MONTHLY": 340,
+    "MAX_401K_ANNUAL": 24500,
+    "ANNUAL_WORK_HOURS": 2080,
+    "ANNUAL_WORK_DAYS": 260,
+    "VALID_PAY_FREQUENCIES": [52, 26, 24, 13, 12, 4, 1],
+    "PAY_FREQUENCY_LABELS": {
+      "52": "Weekly (52 pays/year)",
+      "26": "Bi-Weekly (26 pays/year)",
+      "24": "Semi-Monthly (24 pays/year)",
+      "12": "Monthly (12 pays/year)",
+      "13": "Quad‑Weekly (13 pays/year)",
+      "4": "Quarterly (4 pays/year)",
+      "1": "Annually (1 pay/year)"
+    }
+  },
+  "BUDGET_DEFAULTS": {
+    "items": [
+      { "icon": "🏠",  "label": "Rent/Mortgage",   "pct": 0.30 },
+      { "icon": "☕",  "label": "Coffee/Dining",    "pct": 0.10 },
+      { "icon": "📈", "label": "Save/Invest",       "pct": 0.20 },
+      { "icon": "🛒", "label": "Groceries",         "pct": 0.15 },
+      { "icon": "📱", "label": "Internet/Utilities","pct": 0.05 },
+      { "icon": "🚗", "label": "Car/Transit",       "pct": 0.10 },
+      { "icon": "🛡️","label": "Emergency Fund",     "pct": 0.05 },
+      { "icon": "🎉", "label": "Entertainment",     "pct": 0.05 }
+    ]
+  }
+}

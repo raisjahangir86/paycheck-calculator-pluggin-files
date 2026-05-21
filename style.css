@@ -1,0 +1,2279 @@
+:root {
+    --pc-primary: #16A34A;
+    --pc-primary-light: #22C55E;
+    --pc-primary-dark: #15803D;
+    --pc-bg: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    --pc-card-bg: #ffffff;
+    --pc-text-main: #1f2937;
+    --pc-text-muted: #6b7280;
+    --pc-border: #e5e7eb;
+    --pc-warning: #f59e0b;
+    --pc-error: #ef4444;
+    --pc-success: #10b981;
+    --pc-info: #3b82f6;
+    --pc-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --pc-hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Screen-reader-only utility (WCAG) */
+.pc-calculator-wrapper .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.pc-calculator-wrapper * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.pc-calculator-wrapper, .pc-calculator-wrapper * {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+.pc-calculator-wrapper {
+    background: var(--pc-bg);
+    min-height: 100vh;
+/* Paycheck Calculator Core Styling System */
+    color: var(--pc-text-main);
+    line-height: 1.6;
+}
+
+.pc-calculator-wrapper .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+.pc-calculator-wrapper.container,
+.pc-calculator-wrapper {
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.pc-calculator-wrapper .header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.pc-calculator-wrapper .header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--pc-primary), var(--pc-primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.pc-calculator-wrapper .header p {
+    color: var(--pc-text-muted);
+    font-size: 1.1rem;
+}
+
+.pc-calculator-wrapper .card {
+    background: var(--pc-card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--pc-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--pc-border);
+}
+
+.pc-calculator-wrapper .card:hover {
+    box-shadow: var(--pc-hover-shadow);
+    transform: translateY(-2px);
+}
+
+.pc-calculator-wrapper .card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--pc-text-main);
+}
+
+.pc-calculator-wrapper .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 20px;
+}
+
+.pc-calculator-wrapper .form-group {
+    margin-bottom: 20px;
+}
+
+.pc-calculator-wrapper .form-group label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--pc-text-main);
+}
+
+.pc-calculator-wrapper .tooltip-inline {
+    margin-left: 8px;
+    background: var(--pc-info);
+    color: white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    cursor: help;
+    position: relative;
+}
+
+.pc-calculator-wrapper .tooltip-inline::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1f2937 !important;
+    color: #ffffff !important;
+    max-width: calc(100vw - 32px);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+    max-width: 250px;
+    white-space: normal;
+    width: max-content;
+}
+
+.pc-calculator-wrapper .tooltip-inline:hover::after,
+.pc-calculator-wrapper .tooltip-inline:focus::after {
+    opacity: 1;
+}
+
+.pc-calculator-wrapper .tooltip-inline:focus {
+    outline: 2px solid var(--pc-primary);
+    outline-offset: 2px;
+}
+
+.pc-calculator-wrapper .tooltip-inline.tooltip-active::after {
+    opacity: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--pc-border);
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 48px;
+    transition: all 0.3s ease;
+    background: var(--pc-card-bg);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    color: var(--pc-text-main);
+}
+
+.pc-calculator-wrapper .form-control:focus {
+    outline: none;
+    border-color: var(--pc-primary);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+.pc-calculator-wrapper .bonus-input-wrapper {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.pc-calculator-wrapper .bonus-input-wrapper .form-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.pc-calculator-wrapper .form-control.warning {
+    border-color: var(--pc-warning);
+    background-color: #fef3c7;
+}
+
+.pc-calculator-wrapper .form-control.error {
+    border-color: var(--pc-error);
+    background-color: #fee2e2;
+}
+
+.pc-calculator-wrapper .toggle-switch {
+    display: flex;
+    background: var(--pc-border);
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+
+.pc-calculator-wrapper .toggle-option {
+    border: none;
+    background: transparent;
+    color: var(--pc-text-main);
+    font: inherit;
+    flex: 1;
+    padding: 12px 16px;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.pc-calculator-wrapper .toggle-option:hover:not(.active) {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.pc-calculator-wrapper .toggle-option.active {
+    background: linear-gradient(135deg, var(--pc-primary), var(--pc-primary-light));
+    color: white;
+    box-shadow: 0 2px 4px rgba(22, 163, 74, 0.3);
+}
+
+.pc-calculator-wrapper .btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+}
+
+.pc-calculator-wrapper .btn-primary {
+    background: linear-gradient(135deg, var(--pc-primary), var(--pc-primary-light));
+    color: white;
+    box-shadow: 0 4px 6px rgba(22, 163, 74, 0.15);
+    padding: 16px 32px;
+}
+
+.pc-calculator-wrapper .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(22, 163, 74, 0.2), 0 4px 6px -2px rgba(22, 163, 74, 0.1);
+}
+
+.pc-calculator-wrapper .btn-secondary {
+    background: var(--pc-bg);
+    color: var(--pc-text-main);
+    border: 2px solid var(--pc-border);
+}
+
+.pc-calculator-wrapper .btn-secondary:hover {
+    background: var(--pc-border);
+    transform: translateY(-1px);
+}
+
+.pc-calculator-wrapper .btn-small {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.pc-calculator-wrapper .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.pc-calculator-wrapper .button-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.pc-calculator-wrapper .trust-shield {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px 20px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    color: #065f46;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.pc-calculator-wrapper .trust-shield .shield-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* Advanced Options */
+.pc-calculator-wrapper .advanced-toggle {
+    cursor: pointer;
+    padding: 16px;
+    background: var(--pc-card-bg);
+    border: 1px solid var(--pc-primary);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(22, 163, 74, 0.1);
+}
+
+.pc-calculator-wrapper .advanced-toggle:hover {
+    background: #f0fdf4;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(22, 163, 74, 0.15);
+}
+
+.pc-calculator-wrapper .advanced-toggle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: var(--pc-primary);
+}
+
+.pc-calculator-wrapper .toggle-icon {
+    transition: transform 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.pc-calculator-wrapper .advanced-toggle.open .toggle-icon {
+    transform: rotate(90deg);
+}
+
+.pc-calculator-wrapper .advanced-options {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.pc-calculator-wrapper .advanced-options.open {
+    max-height: 2000px;
+}
+
+.pc-calculator-wrapper .advanced-options-content {
+    padding-top: 20px;
+}
+
+.pc-calculator-wrapper /* Deduction Rows */
+.deduction-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--pc-bg);
+    border-radius: 8px;
+}
+
+.pc-calculator-wrapper .deduction-section h3 {
+    color: var(--pc-text-main);
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.pc-calculator-wrapper .deduction-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+.pc-calculator-wrapper .deduction-name {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--pc-border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.pc-calculator-wrapper .input-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.pc-calculator-wrapper .input-helper {
+    display: block;
+    color: var(--pc-text-muted);
+    font-size: 0.8rem;
+    font-style: italic;
+    margin-top: 4px;
+    line-height: 1.2;
+}
+
+.pc-calculator-wrapper .deduction-amount {
+    padding: 10px 12px;
+    border: 2px solid var(--pc-border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.pc-calculator-wrapper .btn-remove {
+    background: var(--pc-error);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.pc-calculator-wrapper .btn-remove:hover {
+    background: #dc2626;
+}
+
+.pc-calculator-wrapper /* Exemptions */
+.exemption-section {
+    margin-bottom: 20px;
+}
+
+.pc-calculator-wrapper .checkbox-group {
+    display: grid;
+    gap: 12px;
+}
+
+.pc-calculator-wrapper .checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 12px;
+    background: var(--pc-bg);
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.pc-calculator-wrapper .checkbox-label:hover {
+    background: var(--pc-border);
+}
+
+.pc-calculator-wrapper .checkbox-input {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.pc-calculator-wrapper .checkbox-text {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.pc-calculator-wrapper .help-text {
+    color: var(--pc-text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 10px;
+}
+
+.pc-calculator-wrapper .hourly-warning, .pc-calculator-wrapper .warning-message {
+    background: #fef3c7;
+    border: 1px solid var(--pc-warning);
+    color: #92400e;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    margin-top: 5px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.pc-calculator-wrapper .hourly-warning.show, .pc-calculator-wrapper .warning-message.show {
+    display: block;
+}
+
+.pc-calculator-wrapper .results-section,
+.results-section {
+    position: relative !important;
+    opacity: 0 !important;
+    transform: translateY(20px) !important;
+    transition: all 0.5s ease !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.pc-calculator-wrapper .results-section.show,
+.results-section.show {
+    position: relative !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.pc-calculator-wrapper /* Pay Stub Styles */
+.pay-stub {
+    background: var(--pc-card-bg);
+    border: 2px solid var(--pc-border);
+    font-family: 'Courier New', monospace;
+}
+
+.pc-calculator-wrapper .pay-stub-header {
+    border-bottom: 2px solid var(--pc-border);
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+}
+
+.pc-calculator-wrapper .pay-period-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 15px;
+}
+
+.pc-calculator-wrapper .info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--pc-bg);
+    border-radius: 4px;
+}
+
+.pc-calculator-wrapper .info-item .label {
+    font-weight: 600;
+    color: var(--pc-text-muted);
+}
+
+.pc-calculator-wrapper .info-item .value {
+    font-weight: 700;
+    color: var(--pc-text-main);
+}
+
+.pc-calculator-wrapper .pay-stub-section {
+    margin-bottom: 25px;
+}
+
+.pc-calculator-wrapper .pay-stub-section h3 {
+    background: var(--pc-primary);
+    color: white;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+.pc-calculator-wrapper .pay-stub-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    border: 1px solid var(--pc-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pc-calculator-wrapper .pay-stub-table th,
+.pc-calculator-wrapper .pay-stub-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-calculator-wrapper .pay-stub-table th {
+    background: var(--pc-bg);
+    font-weight: 700;
+    color: var(--pc-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.75rem;
+}
+
+.pc-calculator-wrapper .pay-stub-table tbody tr:nth-child(even) {
+    background-color: var(--pc-bg);
+}
+
+.pc-calculator-wrapper .pay-stub-table tr:last-child td {
+    border-bottom: none;
+}
+
+.pc-calculator-wrapper .pay-stub-table td:not(:first-child) {
+    text-align: right;
+    font-family: 'Courier New', monospace;
+}
+
+.pc-calculator-wrapper .net-pay-hero {
+    background: var(--pc-card-bg);
+    color: var(--pc-text-main);
+    padding: 30px;
+    border: 1px solid var(--pc-border);
+    border-top: 4px solid var(--pc-primary);
+    box-shadow: var(--pc-shadow);
+}
+
+.pc-calculator-wrapper .net-pay-hero .net-pay-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.pc-calculator-wrapper .net-pay-hero .net-pay-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--pc-bg);
+    border: 1px solid var(--pc-border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.pc-calculator-wrapper .net-pay-hero .label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pc-text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.pc-calculator-wrapper .net-pay-hero .value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--pc-primary);
+}
+
+.pc-calculator-wrapper /* Results Grid */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.pc-calculator-wrapper .result-item {
+    background: var(--pc-bg);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid var(--pc-border);
+}
+
+.pc-calculator-wrapper .result-label {
+    font-size: 0.875rem;
+    color: var(--pc-text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pc-calculator-wrapper .result-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pc-text-main);
+}
+
+.pc-calculator-wrapper .result-value.positive {
+    color: var(--pc-success);
+}
+
+.pc-calculator-wrapper /* Money Breakdown */
+.money-breakdown {
+    display: grid;
+    gap: 12px;
+}
+
+.pc-calculator-wrapper .breakdown-item {
+    display: grid;
+    grid-template-columns: 2fr auto auto;
+    gap: 15px;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--pc-bg);
+    border-radius: 8px;
+    border-left: 4px solid transparent;
+}
+
+.pc-calculator-wrapper .breakdown-item.tax {
+    border-left-color: var(--pc-error);
+}
+
+.pc-calculator-wrapper .breakdown-item.deduction {
+    border-left-color: var(--pc-warning);
+}
+
+.pc-calculator-wrapper .breakdown-item.take-home {
+    border-left-color: var(--pc-success);
+    background: var(--pc-bg);
+}
+
+.pc-calculator-wrapper .breakdown-label {
+    font-weight: 500;
+    color: var(--pc-text-main);
+}
+
+.pc-calculator-wrapper .breakdown-amount {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    text-align: right;
+}
+
+.pc-calculator-wrapper .breakdown-percentage {
+    font-weight: 700;
+    color: var(--pc-text-main);
+    min-width: 60px;
+    text-align: right;
+}
+
+.pc-calculator-wrapper /* Charts */
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 30px;
+}
+
+.pc-calculator-wrapper .chart-wrapper {
+    text-align: center;
+}
+
+.pc-calculator-wrapper .chart-wrapper h3 {
+    margin-bottom: 15px;
+    color: var(--pc-text-main);
+    font-size: 1.1rem;
+}
+
+.pc-calculator-wrapper .chart-full-width {
+    grid-column: 1 / -1;
+}
+
+.pc-calculator-wrapper .chart-container {
+    position: relative;
+    width: 100% !important;
+    height: 260px !important;
+    min-height: 260px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pc-calculator-wrapper .chart-container canvas {
+    max-width: 100% !important;
+    max-height: 100% !important;
+}
+
+.pc-calculator-wrapper /* Progress Bars */
+.progress-section {
+    display: grid;
+    gap: 25px;
+}
+
+.pc-calculator-wrapper .progress-item {
+    padding: 15px;
+    background: var(--pc-bg);
+    border-radius: 8px;
+}
+
+.pc-calculator-wrapper .progress-bar {
+    background: var(--pc-border);
+    border-radius: 8px;
+    height: 12px;
+    margin: 10px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.pc-calculator-wrapper .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pc-primary), var(--pc-primary-light));
+    border-radius: 8px;
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+.pc-calculator-wrapper /* Tips and Insights */
+.tip-box {
+    background: var(--pc-bg);
+    border: 1px solid var(--pc-success);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 20px 0;
+    display: none;
+}
+
+.pc-calculator-wrapper .tip-box.show {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.pc-calculator-wrapper .tip-icon {
+    font-size: 1.2rem;
+    margin-right: 8px;
+}
+
+.pc-calculator-wrapper .lifestyle-insights {
+    background: var(--pc-bg);
+    border: 1px solid var(--pc-info);
+}
+
+.pc-calculator-wrapper .lifestyle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 15px;
+}
+
+.pc-calculator-wrapper .lifestyle-item {
+    background: var(--pc-card-bg);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: var(--pc-shadow);
+}
+
+.pc-calculator-wrapper .lifestyle-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.pc-calculator-wrapper .lifestyle-label {
+    font-weight: 600;
+    color: var(--pc-text-main);
+    margin-bottom: 5px;
+}
+
+.pc-calculator-wrapper .lifestyle-value {
+    color: var(--pc-text-muted);
+    font-size: 0.9rem;
+}
+
+.pc-calculator-wrapper .privacy-note {
+    text-align: center;
+    color: var(--pc-text-muted);
+    font-size: 0.875rem;
+    margin-top: 30px;
+    padding: 16px;
+    background: var(--pc-bg);
+    border-radius: 8px;
+}
+
+/* Save Calculation Styles */
+.pc-calculator-wrapper .save-calculation-card {
+    background: var(--pc-card-bg);
+    border: 1px solid var(--pc-border);
+}
+
+.pc-calculator-wrapper .save-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--pc-text-main);
+    font-size: 14px;
+}
+
+.pc-calculator-wrapper .save-form textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid var(--pc-border);
+    border-radius: 6px;
+    font-size: 14px;
+    resize: vertical;
+    font-family: inherit;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+    background: var(--pc-card-bg);
+    color: var(--pc-text-main);
+}
+
+.pc-calculator-wrapper .save-form textarea:focus {
+    outline: none;
+    border-color: var(--pc-primary);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.pc-calculator-wrapper .form-text {
+    color: var(--pc-text-muted);
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.pc-calculator-wrapper .save-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.pc-calculator-wrapper .btn-success {
+    background: var(--pc-primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pc-calculator-wrapper .btn-success:hover {
+    background: var(--pc-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Saved Calculations Display */
+.pc-calculator-wrapper .saved-calculations-display {
+    background: var(--pc-card-bg);
+    border: 1px solid var(--pc-border);
+}
+
+.pc-calculator-wrapper .privacy-notice {
+    background: #fef3c7;
+    border: 1px solid #fbbf24;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.pc-calculator-wrapper .privacy-notice small {
+    color: #92400e;
+    font-weight: 500;
+}
+
+.pc-calculator-wrapper .saved-calculation-item {
+    background: var(--pc-bg);
+    border: 1px solid var(--pc-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.pc-calculator-wrapper .saved-calculation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.pc-calculator-wrapper .saved-calculation-title {
+    font-weight: 600;
+    color: var(--pc-text-main);
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.pc-calculator-wrapper .saved-calculation-date {
+    color: var(--pc-text-muted);
+    font-size: 12px;
+}
+
+.pc-calculator-wrapper .saved-calculation-annual {
+    color: var(--pc-primary);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.pc-calculator-wrapper .saved-calculation-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--pc-text-muted);
+}
+
+.pc-calculator-wrapper .saved-calculation-note {
+    background: var(--pc-card-bg);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--pc-text-main);
+    margin-bottom: 12px;
+    border-left: 3px solid var(--pc-primary);
+}
+
+.pc-calculator-wrapper .saved-calculation-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.pc-calculator-wrapper .btn-view, .pc-calculator-wrapper .btn-delete {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pc-calculator-wrapper .btn-view {
+    background: var(--pc-border);
+    color: var(--pc-text-main);
+}
+
+.pc-calculator-wrapper .btn-view:hover {
+    background: var(--pc-bg);
+}
+
+.pc-calculator-wrapper .btn-delete {
+    background: #fef2f2;
+    color: var(--pc-error);
+}
+
+.pc-calculator-wrapper .btn-delete:hover {
+    background: #fee2e2;
+}
+
+.pc-calculator-wrapper .saved-calculations-actions {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--pc-border);
+}
+
+/* Action Buttons */
+.pc-calculator-wrapper .action-buttons {
+    background: var(--pc-bg);
+    border: 2px dashed var(--pc-primary);
+}
+
+.pc-calculator-wrapper .action-buttons .button-group {
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Modal Styles */
+.pc-calculator-wrapper .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.pc-calculator-wrapper .modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pc-calculator-wrapper .modal-content {
+    background: var(--pc-card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: scale(0.95) translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.pc-calculator-wrapper .modal-overlay.show .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.pc-calculator-wrapper .modal-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.pc-calculator-wrapper .modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pc-text-main);
+    margin-bottom: 10px;
+}
+
+.pc-calculator-wrapper .modal-body {
+    margin-bottom: 25px;
+}
+
+.pc-calculator-wrapper .modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Projection Styles */
+.pc-calculator-wrapper .projection-result {
+    text-align: center;
+    padding: 20px;
+    background: var(--pc-bg);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.pc-calculator-wrapper .projection-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--pc-primary);
+    margin: 15px 0;
+}
+
+.pc-calculator-wrapper .projection-subtitle {
+    color: var(--pc-text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.pc-calculator-wrapper .projection-note {
+    color: var(--pc-text-muted);
+    font-style: italic;
+    border-top: 1px solid var(--pc-border);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+/* History Modal */
+.pc-calculator-wrapper .history-modal .modal-content {
+    max-width: 700px;
+}
+
+.pc-calculator-wrapper .history-item {
+    background: var(--pc-bg);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--pc-primary);
+}
+
+.pc-calculator-wrapper .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.pc-calculator-wrapper .history-date {
+    font-size: 0.875rem;
+    color: var(--pc-text-muted);
+}
+
+.pc-calculator-wrapper .history-note {
+    font-weight: 600;
+    color: var(--pc-text-main);
+    margin-bottom: 8px;
+}
+
+.pc-calculator-wrapper .history-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    font-size: 0.875rem;
+}
+
+.pc-calculator-wrapper .history-summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    background: var(--pc-card-bg);
+    border-radius: 4px;
+}
+
+.pc-calculator-wrapper .history-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.pc-calculator-wrapper .btn-delete {
+    background: transparent;
+    color: var(--pc-error);
+    border: 1px solid var(--pc-error);
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 20px;
+    box-shadow: none;
+}
+.pc-calculator-wrapper .btn-delete:hover {
+    background: #fef2f2;
+}
+
+.pc-calculator-wrapper .btn-load {
+    background: transparent;
+    color: var(--pc-primary-dark);
+    border: 1px solid var(--pc-primary);
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 20px;
+    box-shadow: none;
+}
+.pc-calculator-wrapper .btn-load:hover {
+    background: #f0fdf4;
+}
+
+.pc-calculator-wrapper .no-history {
+    text-align: center;
+    color: var(--pc-text-muted);
+    padding: 40px 20px;
+    font-style: italic;
+}
+
+/* Print Styles */
+@media print {
+    /* 1. Hide everything by default to override Elementor */
+    body * {
+        visibility: hidden !important;
+    }
+    
+    /* 2. Show only the print section */
+    .pc-calculator-wrapper .print-section,
+    .pc-calculator-wrapper .print-section * {
+        visibility: visible !important;
+    }
+    
+    /* 3. Nuclear positioning for the print section */
+    .pc-calculator-wrapper .print-section {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+    
+    /* 4. Force cards (especially results card) to full width, no shadows */
+    .pc-calculator-wrapper .print-section .card,
+    .pc-calculator-wrapper .pc-results-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 0 20px 0 !important;
+        padding: 0 !important;
+    }
+    
+    /* 5. Force hide all inputs, buttons, and extra panels */
+    .pc-calculator-wrapper .btn, 
+    .pc-calculator-wrapper button,
+    .pc-calculator-wrapper .button-group, 
+    .pc-calculator-wrapper .modal-overlay, 
+    .pc-calculator-wrapper .tooltip-inline,
+    .pc-calculator-wrapper .action-buttons,
+    .pc-calculator-wrapper .save-calculation-card,
+    .pc-calculator-wrapper .saved-calculations-display,
+    .pc-calculator-wrapper .privacy-note,
+    .pc-calculator-wrapper .header,
+    .pc-calculator-wrapper .input-section,
+    .pc-calculator-wrapper .form-group,
+    .pc-calculator-wrapper .toggle-switch,
+    .pc-calculator-wrapper .advanced-toggle {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: absolute !important;
+    }
+    
+    /* 6. Clean up the Pay Stub Table */
+    .pc-calculator-wrapper .pay-stub-table {
+        font-size: 12px !important;
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+    .pc-calculator-wrapper .pay-stub-table th,
+    .pc-calculator-wrapper .pay-stub-table td {
+        padding: 4px 8px !important;
+    }
+    
+    /* 7. Hide charts to prevent layout breaks */
+    .pc-calculator-wrapper .charts-container,
+    .pc-calculator-wrapper canvas {
+        display: none !important;
+    }
+    
+    /* 8. Force background colors to print for the breakdown bars */
+    .pc-calculator-wrapper * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .pc-calculator-wrapper .container { padding: 15px; }
+    .pc-calculator-wrapper .header h1 { font-size: 2rem; }
+    .pc-calculator-wrapper .card { padding: 20px; }
+    .pc-calculator-wrapper .form-grid { grid-template-columns: 1fr; }
+    .pc-calculator-wrapper .deduction-row { grid-template-columns: 1fr; gap: 8px; }
+    .pc-calculator-wrapper .button-group { flex-direction: column; }
+    .pc-calculator-wrapper .btn { width: 100%; }
+    .pc-calculator-wrapper .charts-container { grid-template-columns: 1fr; }
+    .pc-calculator-wrapper .lifestyle-grid { grid-template-columns: repeat(2, 1fr); }
+    .pc-calculator-wrapper .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .pc-calculator-wrapper .pay-stub-table { font-size: 12px; min-width: 450px; }
+    .pc-calculator-wrapper .pay-stub-table th, .pc-calculator-wrapper .pay-stub-table td { padding: 6px 8px; }
+    .pc-calculator-wrapper .tooltip-inline::after { 
+        position: fixed;
+        bottom: auto;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pc-calculator-wrapper .header h1 { font-size: 1.75rem; }
+    .pc-calculator-wrapper .card-title { font-size: 1.25rem; }
+    .pc-calculator-wrapper .result-value { font-size: 1.25rem; }
+    .pc-calculator-wrapper .net-pay-item .value { font-size: 1.1rem; }
+    .pc-calculator-wrapper .lifestyle-grid { grid-template-columns: 1fr; }
+    .pc-calculator-wrapper .results-grid { grid-template-columns: 1fr; }
+}
+
+
+
+
+
+/* Step 2: Tax Savings Simulator Styles */
+.pc-calculator-wrapper .simulator-card {
+    background: linear-gradient(to bottom right, var(--pc-card-bg), rgba(16, 185, 129, 0.05)) !important;
+    border: 1px solid rgba(16, 185, 129, 0.2) !important;
+    margin-bottom: 25px;
+}
+
+.pc-calculator-wrapper #simSlider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    background: var(--pc-border);
+    outline: none;
+    accent-color: var(--pc-success);
+}
+
+.pc-calculator-wrapper #simSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--pc-success);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border: 2px solid #fff;
+}
+
+.pc-calculator-wrapper #simSlider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--pc-success);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border: 2px solid #fff;
+}
+
+
+
+/* Job Comparison Table Styles */
+.pc-calculator-wrapper .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: var(--pc-card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--pc-border);
+}
+
+.pc-calculator-wrapper .pay-stub-table th:not(:first-child) {
+    text-align: right;
+}
+
+.pc-calculator-wrapper .compare-table th,
+.pc-calculator-wrapper .compare-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-calculator-wrapper .compare-table th {
+    background: var(--pc-bg);
+    color: var(--pc-text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.pc-calculator-wrapper .compare-table td {
+    color: var(--pc-text-main);
+    font-weight: 500;
+}
+
+.pc-calculator-wrapper .compare-table .delta-pos {
+    color: #10b981 !important;
+}
+
+.pc-calculator-wrapper .compare-table .delta-neg {
+    color: #ef4444 !important;
+}
+
+.pc-calculator-wrapper .compare-table .highlight-row {
+    background: rgba(16, 185, 129, 0.05);
+}
+
+.pc-calculator-wrapper .compare-table .highlight-row td {
+    font-weight: 700 !important;
+    color: var(--pc-primary) !important;
+}
+
+/* Fix 8: Tooltip Stacking & Overflow Protection */
+.pc-calculator-wrapper .table-responsive {
+    /* Allow tooltips to break out of the table container on desktop */
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+@media (max-width: 768px) {
+    .pc-calculator-wrapper .table-responsive {
+        /* Force scroll on mobile but we already use position:fixed for tooltips there */
+        overflow-x: auto !important;
+    }
+}
+
+.pc-calculator-wrapper .tooltip-inline {
+    position: relative;
+    z-index: 10;
+}
+
+.pc-calculator-wrapper .tooltip-inline::after {
+    z-index: 10000 !important;
+}
+
+
+
+/* W-4 Assistant Styles */
+.pc-calculator-wrapper .w4-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pc-calculator-wrapper .w4-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+    background: var(--pc-bg);
+    border-radius: 8px;
+    border: 1px solid var(--pc-border);
+}
+
+.pc-calculator-wrapper .w4-step-num {
+    background: var(--pc-primary);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.pc-calculator-wrapper .w4-step-desc {
+    flex: 1;
+    color: var(--pc-text-main);
+}
+
+.pc-calculator-wrapper .w4-highlight {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--pc-primary);
+    display: inline-block;
+    margin-top: 5px;
+}
+
+
+
+@media (max-width: 480px) {
+    .pc-calculator-wrapper .btn-remove {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+    }
+}
+
+.pc-calculator-wrapper .tooltip-inline:focus-visible {
+    outline: 2px solid var(--pc-primary);
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+
+.pc-calculator-wrapper .toggle-option {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pc-calculator-wrapper .chart-container .chart-placeholder {
+    transition: opacity 0.3s;
+}
+
+.pc-calculator-wrapper button:focus-visible,
+.pc-calculator-wrapper input:focus-visible,
+.pc-calculator-wrapper select:focus-visible,
+.pc-calculator-wrapper a:focus-visible {
+    outline: 2px solid var(--pc-primary);
+    outline-offset: 2px;
+}
+
+/* Mobile Responsive Improvements for screens <= 400px */
+@media (max-width: 400px) {
+    .pc-calculator-wrapper .bonus-input-wrapper {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+    .pc-calculator-wrapper .bonus-input-wrapper .form-control {
+        width: 100% !important;
+    }
+    .pc-calculator-wrapper input,
+    .pc-calculator-wrapper select,
+    .pc-calculator-wrapper textarea,
+    .pc-calculator-wrapper label {
+        font-size: 16px !important;
+    }
+    .pc-calculator-wrapper .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Card Grid for [all_calculators] */
+.pc-calculator-wrapper .pc-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.pc-calculator-wrapper .pc-state-card {
+    background: var(--pc-card-bg);
+    border: 1px solid var(--pc-border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--pc-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pc-calculator-wrapper .pc-state-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--pc-hover-shadow);
+}
+
+.pc-calculator-wrapper .pc-card-header {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+.pc-calculator-wrapper .pc-card-header a {
+    color: var(--pc-text-main);
+    text-decoration: none;
+}
+
+.pc-calculator-wrapper .pc-card-header a:hover {
+    color: var(--pc-primary);
+}
+
+.pc-calculator-wrapper .pc-card-sublinks {
+    font-size: 0.9rem;
+    color: var(--pc-text-muted);
+}
+
+.pc-calculator-wrapper .pc-card-sublinks a {
+    color: var(--pc-primary);
+    text-decoration: none;
+}
+
+.pc-calculator-wrapper .pc-card-sublinks a:hover {
+    text-decoration: underline;
+}
+
+/* Enhancing Visual Affordance for Personal Notes & Saved History */
+.pc-calculator-wrapper textarea#calculationNote {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    transition: all 0.3s ease;
+}
+.pc-calculator-wrapper textarea#calculationNote:focus {
+    background-color: #ffffff;
+    border-color: var(--pc-primary);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2), inset 0 1px 2px rgba(0,0,0,0.05);
+    outline: none;
+}
+
+.pc-calculator-wrapper .saved-item-actions .btn {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid #d1d5db;
+    color: var(--pc-text-main);
+    box-shadow: none;
+}
+.pc-calculator-wrapper .saved-item-actions .btn[data-pc-action="load"]:hover {
+    background: #f0fdf4;
+    border-color: var(--pc-primary);
+    color: var(--pc-primary-dark);
+}
+.pc-calculator-wrapper .saved-item-actions .btn[data-pc-action="delete"] {
+    border-color: #fecaca;
+    color: #dc2626;
+}
+.pc-calculator-wrapper .saved-item-actions .btn[data-pc-action="delete"]:hover {
+    background: #fef2f2;
+    border-color: #ef4444;
+}
+
+/* Progressive Disclosure Edit Button */
+.pc-calculator-wrapper .btn-edit-freq {
+    background: transparent;
+    border: 1px solid var(--pc-border);
+    border-radius: 6px;
+    padding: 0 12px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pc-text-muted);
+}
+.pc-calculator-wrapper .btn-edit-freq:hover {
+    background: var(--pc-bg);
+    border-color: var(--pc-primary);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   THEME-INDEPENDENT PREMIUM UI OVERRIDES
+   Ensures the paycheck calculator is completely self-sufficient and 
+   perfectly styled, regardless of the active WordPress theme's styles.
+   ========================================================================== */
+
+/* Strict box-sizing fluid layout reset on all inner elements */
+.pc-calculator-wrapper,
+.pc-calculator-wrapper *,
+.pc-calculator-wrapper *::before,
+.pc-calculator-wrapper *::after {
+    box-sizing: border-box !important;
+}
+
+/* Strict, high-specificity rules targeting all input, select, and textarea elements */
+.pc-calculator-wrapper input[type="text"],
+.pc-calculator-wrapper input[type="number"],
+.pc-calculator-wrapper input[type="email"],
+.pc-calculator-wrapper input[type="tel"],
+.pc-calculator-wrapper input[type="search"],
+.pc-calculator-wrapper select,
+.pc-calculator-wrapper textarea,
+.pc-calculator-wrapper .form-control {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 48px !important;
+    padding: 12px 16px !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    color: var(--pc-text-main) !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.2s ease, outline 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Premium styling for selects - custom SVG arrow to completely bypass theme/browser styling */
+.pc-calculator-wrapper select,
+.pc-calculator-wrapper select.form-control {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E") !important;
+    background-position: right 16px center !important;
+    background-size: 1.25rem !important;
+    background-repeat: no-repeat !important;
+    padding-right: 40px !important;
+}
+
+/* Premium styling for textareas to allow vertical resizing only */
+.pc-calculator-wrapper textarea,
+.pc-calculator-wrapper textarea.form-control {
+    resize: vertical !important;
+    min-height: 100px !important;
+}
+
+/* Typography override: Monospace for numbers inside the inputs and relevant selectors */
+.pc-calculator-wrapper input[type="number"],
+.pc-calculator-wrapper input[inputmode="decimal"],
+.pc-calculator-wrapper input[placeholder="0"],
+.pc-calculator-wrapper .deduction-amount,
+.pc-calculator-wrapper #pretaxRetirement,
+.pc-calculator-wrapper #pretaxHealth,
+.pc-calculator-wrapper #pretaxCommuter,
+.pc-calculator-wrapper #ytd401k {
+    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* Focus States: No browser default glow, clean premium focus ring */
+.pc-calculator-wrapper input[type="text"]:focus,
+.pc-calculator-wrapper input[type="number"]:focus,
+.pc-calculator-wrapper input[type="email"]:focus,
+.pc-calculator-wrapper input[type="tel"]:focus,
+.pc-calculator-wrapper input[type="search"]:focus,
+.pc-calculator-wrapper select:focus,
+.pc-calculator-wrapper textarea:focus,
+.pc-calculator-wrapper .form-control:focus {
+    outline: 2px solid #16A34A !important;
+    outline-offset: -1px !important;
+    border-color: transparent !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* Enforce Inter for labels, helper text, and general text elements */
+.pc-calculator-wrapper label,
+.pc-calculator-wrapper .input-helper,
+.pc-calculator-wrapper .help-text,
+.pc-calculator-wrapper span:not(.breakdown-amount):not(.value):not(.net-pay-item .value) {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+/* Premium styling for placeholders */
+.pc-calculator-wrapper input::placeholder,
+.pc-calculator-wrapper textarea::placeholder {
+    color: #9ca3af !important;
+    opacity: 1 !important;
+}
+
+/* Strict, high-specificity rules targeting all button elements inside our container */
+.pc-calculator-wrapper button,
+.pc-calculator-wrapper input[type="button"],
+.pc-calculator-wrapper input[type="submit"],
+.pc-calculator-wrapper .btn {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Enforce primary button styling regardless of active theme styling */
+.pc-calculator-wrapper .btn-primary,
+.pc-calculator-wrapper button.btn-primary {
+    background: linear-gradient(135deg, var(--pc-primary), var(--pc-primary-light)) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 6px rgba(22, 163, 74, 0.15) !important;
+    padding: 16px 32px !important;
+}
+
+/* Enforce secondary button styling regardless of active theme styling */
+.pc-calculator-wrapper .btn-secondary,
+.pc-calculator-wrapper button.btn-secondary {
+    background: var(--pc-bg) !important;
+    color: var(--pc-text-main) !important;
+    border: 2px solid var(--pc-border) !important;
+    padding: 14px 28px !important;
+}
+
+/* Enforce toggle switch container: enable robust Flexbox wrap for fluid container responsiveness */
+.pc-calculator-wrapper .toggle-switch {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+    padding: 6px !important;
+    background: var(--pc-border) !important;
+    border-radius: 8px !important;
+    margin-bottom: 20px !important;
+}
+
+/* Enforce toggle buttons inside switch component to wrap fluidly */
+.pc-calculator-wrapper .toggle-option,
+.pc-calculator-wrapper button.toggle-option {
+    background: transparent !important;
+    color: var(--pc-text-main) !important;
+    border: none !important;
+    flex: 1 1 140px !important;
+    min-width: 120px !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+.pc-calculator-wrapper .toggle-option.active,
+.pc-calculator-wrapper button.toggle-option.active {
+    background: linear-gradient(135deg, var(--pc-primary), var(--pc-primary-light)) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 4px rgba(22, 163, 74, 0.3) !important;
+}
+
+/* ==========================================================================
+   MODERN UNBREAKABLE FINTECH SAAS TOOLTIP TRIGGER (MICRO-COMPONENT)
+   ========================================================================== */
+.pc-calculator-wrapper span.tooltip-inline,
+.pc-calculator-wrapper .tooltip-inline,
+.pc-calculator-wrapper button.tooltip-btn, 
+.pc-calculator-wrapper .info-icon {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    min-height: 20px !important;
+    max-height: 20px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #6b7280 !important;
+    background-color: #f3f4f6 !important;
+    border: 1px solid #e5e7eb !important;
+    margin-left: 6px !important;
+    cursor: help !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    text-decoration: none !important;
+    vertical-align: middle !important;
+    
+    /* Reset any inherited button styles */
+    box-shadow: none !important;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+    transform: none !important;
+}
+
+/* Hover state: Instant color changes to primary green (#16A34A) with NO animations or lifting */
+.pc-calculator-wrapper span.tooltip-inline:hover,
+.pc-calculator-wrapper .tooltip-inline:hover,
+.pc-calculator-wrapper button.tooltip-btn:hover,
+.pc-calculator-wrapper .info-icon:hover,
+.pc-calculator-wrapper span.tooltip-inline:focus,
+.pc-calculator-wrapper .tooltip-inline:focus,
+.pc-calculator-wrapper button.tooltip-btn:focus,
+.pc-calculator-wrapper .info-icon:focus {
+    background-color: #16A34A !important;
+    color: #ffffff !important;
+    border-color: #16A34A !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Progressive disclosure fields flex fix: Prevent horizontal stretching when side-by-side with utility buttons */
+.pc-calculator-wrapper .bonus-input-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    gap: 8px !important;
+}
+
+.pc-calculator-wrapper .bonus-input-wrapper input {
+    flex: 1 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+}
+
+.pc-calculator-wrapper .bonus-input-wrapper .btn-edit-freq {
+    flex-shrink: 0 !important;
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Reverse calculator display flex fix */
+.pc-calculator-wrapper #reverseGroup div[style*="display: flex"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    gap: 10px !important;
+}
+
+.pc-calculator-wrapper #reverseGroup div[style*="display: flex"] input {
+    flex: 2 1 160px !important;
+    width: 0 !important;
+    min-width: 140px !important;
+}
+
+.pc-calculator-wrapper #reverseGroup div[style*="display: flex"] select {
+    flex: 1 1 100px !important;
+    width: 0 !important;
+    min-width: 100px !important;
+}
+
+/* ==========================================================================
+   FLUID MOBILE RESPONSIVENESS OVERRIDES (screens <= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Prevent wrapper and container from overflowing screen width */
+    .pc-calculator-wrapper.container,
+    .pc-calculator-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 12px !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Force all grid layouts to stack into a single clean column */
+    .pc-calculator-wrapper .form-grid,
+    .pc-calculator-wrapper .deduction-row,
+    .pc-calculator-wrapper .pay-period-info,
+    .pc-calculator-wrapper .net-pay-display,
+    .pc-calculator-wrapper .results-grid,
+    .pc-calculator-wrapper .charts-container,
+    .pc-calculator-wrapper .exemptions-grid,
+    .pc-calculator-wrapper .pc-card-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* Force all flex containers to stack vertically on small mobile viewports */
+    .pc-calculator-wrapper .button-group,
+    .pc-calculator-wrapper .pay-period-info,
+    .pc-calculator-wrapper .saved-calculations-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    /* Keep toggle-switch stacking clean on mobile */
+    .pc-calculator-wrapper .toggle-switch {
+        flex-direction: column !important;
+        gap: 8px !important;
+        padding: 8px !important;
+    }
+
+    .pc-calculator-wrapper .toggle-option,
+    .pc-calculator-wrapper button.toggle-option {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+    }
+
+    /* Ensure form controls and action buttons stretch to full width fluidly */
+    .pc-calculator-wrapper input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    .pc-calculator-wrapper select,
+    .pc-calculator-wrapper textarea,
+    .pc-calculator-wrapper .form-control,
+    .pc-calculator-wrapper button:not(.btn-remove):not(.btn-edit-freq):not(.tooltip-inline):not(.tooltip-btn),
+    .pc-calculator-wrapper .btn:not(.btn-remove):not(.btn-edit-freq):not(.tooltip-inline):not(.tooltip-btn) {
+        width: 100% !important;
+        display: block !important;
+    }
+
+    /* Let inline utility buttons retain their natural circular/compact sizing */
+    .pc-calculator-wrapper .btn-remove,
+    .pc-calculator-wrapper .btn-edit-freq {
+        width: auto !important;
+        display: inline-flex !important;
+    }
+
+    /* Enforce rigid micro-sizing for tooltip buttons across all viewports to ignore parent/fluid flex rules */
+    .pc-calculator-wrapper span.tooltip-inline,
+    .pc-calculator-wrapper .tooltip-inline,
+    .pc-calculator-wrapper button.tooltip-btn, 
+    .pc-calculator-wrapper .info-icon {
+        width: 20px !important;
+        height: 20px !important;
+        min-width: 20px !important;
+        max-width: 20px !important;
+        min-height: 20px !important;
+        max-height: 20px !important;
+        display: inline-flex !important;
+    }
+
+    .pc-calculator-wrapper .btn-remove {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .pc-calculator-wrapper .btn-edit-freq {
+        height: 48px !important;
+        padding: 0 16px !important;
+        justify-content: center !important;
+    }
+
+    /* Adjust cards and typography spacing for compact mobile viewport */
+    .pc-calculator-wrapper .card {
+        padding: 16px !important;
+        margin-bottom: 16px !important;
+        border-radius: 12px !important;
+    }
+
+    .pc-calculator-wrapper .header h1 {
+        font-size: 1.8rem !important;
+    }
+
+    .pc-calculator-wrapper .net-pay-hero .value {
+        font-size: 2rem !important;
+    }
+
+    /* Modals fluid adaptation */
+    .pc-calculator-wrapper .modal-content {
+        width: 95% !important;
+        max-width: 100% !important;
+        margin: 20px auto !important;
+        padding: 16px !important;
+    }
+}
+
+
+/* ==========================================================================
+   SHORTCODE COMPONENTS — Enterprise SaaS UI
+   Self-contained, theme-independent styles for all plugin shortcode outputs.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. STATE CALCULATORS GRID  [state_calculators] & [all_calculators]
+   -------------------------------------------------------------------------- */
+
+/* Responsive auto-fit grid wrapper */
+.pc-state-link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+/* Individual micro-card anchor — the core interactive unit */
+a.pc-state-card,
+.pc-state-card {
+    display: block;
+    background: #ffffff;
+    color: #1f2937;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none !important;
+    cursor: pointer;
+    /* Smooth, subtle transition — border only, no layout shift */
+    transition: border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    box-sizing: border-box;
+}
+
+a.pc-state-card:hover,
+a.pc-state-card:focus,
+.pc-state-card:hover {
+    border-color: #16A34A;
+    color: #16A34A;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.08);
+    text-decoration: none !important;
+    outline: none;
+}
+
+/* Card header link inside [all_calculators] full grid */
+.pc-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.pc-state-card.pc-card-full {
+    padding: 16px 20px;
+}
+
+.pc-card-header {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2937;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.pc-card-header a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.pc-card-header a:hover {
+    color: #16A34A;
+}
+
+.pc-card-sublinks {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-top: 6px;
+}
+
+.pc-card-sublinks a {
+    color: #16A34A;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.pc-card-sublinks a:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   2. DATA TABLE  [tax_rates_factsheet]
+   -------------------------------------------------------------------------- */
+
+/* Table container — prevents Elementor/theme styles from bleeding in */
+.pc-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    color: #1f2937;
+    margin: 12px 0 28px 0;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    /* Subtle outer shadow to lift the table off the page */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Sticky, clearly differentiated header */
+.pc-data-table thead {
+    background-color: #f9fafb;
+}
+
+.pc-data-table thead tr {
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.pc-data-table th {
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #374151;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Body rows */
+.pc-data-table tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+    transition: background-color 0.12s ease;
+}
+
+.pc-data-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.pc-data-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+.pc-data-table td {
+    padding: 11px 16px;
+    color: #374151;
+    vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   3. NUMERIC / PERCENTAGE COLUMN  .pc-num-col
+   Monospace font, right-aligned — applied to any th or td holding a number.
+   -------------------------------------------------------------------------- */
+
+.pc-data-table .pc-num-col,
+.pc-data-table th.pc-num-col {
+    font-family: 'Roboto Mono', 'Courier New', Courier, monospace;
+    text-align: right;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+    color: #111827;
+}
+
+.pc-data-table th.pc-num-col {
+    font-weight: 700;
+    color: #374151;
+}
+
+/* --------------------------------------------------------------------------
+   4. MOBILE OVERRIDES for Shortcode Components (max-width: 768px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .pc-state-link-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .pc-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pc-data-table {
+        font-size: 0.82rem;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .pc-data-table th,
+    .pc-data-table td {
+        padding: 9px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pc-state-link-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
